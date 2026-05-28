@@ -1,13 +1,15 @@
 package de.lorenz.dhlservices.shipping.dto.post.base;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
+import lombok.NonNull;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public record Items(
-        String itemDescription,
-        String countryOfOrigin,
+        @NonNull String itemDescription,
+        @NonNull String countryOfOrigin,
         String hscode,
-        int packageQuantity,
-        Amount itemValue,
-        Weight itemWeight
-) {}
+        @NonNull int packageQuantity,
+        @NonNull Amount itemValue,
+        @NonNull Weight itemWeight
+) {
+}
